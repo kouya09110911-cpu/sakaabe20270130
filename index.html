@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Date | 2027.01.30</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0b1613',      /* 格式高い深みのあるディープフォレストグリーン */
+                            sage: '#1e3029',      /* 上品なセージグリーン */
+                            gold: '#d4b26f',      /* 真鍮・アンティークゴールド */
+                            goldLight: '#f3e1be', /* 明るいゴールド */
+                            cream: '#f9f6f0',     /* 柔らかな絹（シルク）のようなオフホワイト */
+                            overlay: 'rgba(11, 22, 19, 0.95)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: #0b1613;
+            color: #f9f6f0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 美しい境界線（アンティークゴールドグラデーション） */
+        .gold-line {
+            background: linear-gradient(to right, transparent, #d4b26f, transparent);
+            height: 1px;
+            width: 100%;
+        }
+        /* フェードインアニメーション */
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* カスタムスクロールバー */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1613;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d4b26f;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between overflow-x-hidden selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- ================= STREAMING_CHUNK: Toast Notification Setup ================= -->
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] bg-brand-sage border border-brand-gold px-5 py-3 rounded-xl shadow-2xl opacity-0 translate-y-[-20px] transition-all duration-300 pointer-events-none flex items-center gap-3">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-brand-gold"></i>
+        <span id="toast-text" class="text-xs text-brand-cream font-medium"></span>
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Header Branding Section ================= -->
+    <!-- MAIN CONTENT -->
+    <main class="w-full max-w-lg px-4 py-8 md:py-12 flex-grow flex flex-col justify-start items-center">
+        
+        <!-- HEADER SECTION -->
+        <div class="text-center w-full mb-6 fade-in">
+            <p class="font-cinzel text-brand-gold tracking-[0.4em] text-xs font-semibold uppercase mb-2">Save the Date</p>
+            <h1 class="font-cinzel text-4xl md:text-5xl text-brand-cream font-medium tracking-widest mb-3">2027.01.30</h1>
+            
+            <p class="font-serif text-sm tracking-[0.3em] text-brand-gold/90 font-medium">
+                洸也 ＆ 梨々香
+            </p>
+
+            <div class="gold-line my-5"></div>
+        </div>
+
+        <!-- ================= STREAMING_CHUNK: Public View Navigation Tabs ================= -->
+        <!-- PUBLIC VIEW SWITCHER TABS (For 110 Guests to view and share their answers) -->
+        <div class="w-full grid grid-cols-2 gap-2 p-1 bg-brand-sage/30 border border-brand-gold/20 rounded-xl mb-6 fade-in">
+            <button id="tab-btn-form" onclick="switchPublicTab('form')" class="py-2.5 px-3 text-xs tracking-wider rounded-lg font-bold transition-all duration-300 bg-brand-gold text-brand-dark shadow">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> 出欠に回答する
+            </button>
+            <button id="tab-btn-board" onclick="switchPublicTab('board')" class="py-2.5 px-3 text-xs tracking-wider rounded-lg font-medium text-brand-gold/70 hover:text-brand-gold transition-all duration-300 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-comments"></i> みんなのメッセージ 
+                <span id="badge-total-rsvps" class="bg-brand-gold/20 text-brand-gold text-[10px] px-1.5 py-0.25 rounded-full font-bold">0</span>
+            </button>
+        </div>
+
+        <!-- ================= STREAMING_CHUNK: RSVP Answer / Form Section ================= -->
+        <!-- DISPLAY 1: FORM VIEW WRAPPER (BEFORE SUBMISSION) -->
+        <div id="form-view-wrapper" class="w-full">
+            <div id="form-view" class="w-full flex flex-col items-center">
+                
+                <!-- INFO CARD (VENUE & TIME) -->
+                <div class="w-full bg-brand-sage/40 border border-brand-gold/30 rounded-2xl p-5 md:p-6 mb-6 text-center shadow-2xl fade-in">
+                    <p class="text-[10px] text-brand-gold tracking-[0.25em] font-semibold uppercase mb-2">Wedding Information</p>
+                    <div class="text-2xl font-semibold tracking-widest text-brand-cream mb-4">
+                        2027年1月30日 <span class="text-base font-normal text-brand-gold">(土)</span>
+                    </div>
+                    
+                    <div class="space-y-4 border-t border-brand-gold/20 pt-4 text-left">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-brand-gold/10 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock text-brand-gold text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-brand-gold font-medium mb-0.5">挙式時間</span>
+                                <span class="text-sm font-semibold text-brand-cream">18:45 挙式開始</span>
+                                <span class="block text-[10px] text-brand-cream/60 mt-0.5 leading-relaxed">※夕刻からの挙式・披露宴となります。お足元に気をつけてお越しください。</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 border-t border-brand-gold/10 pt-3">
+                            <div class="w-8 h-8 rounded-full bg-brand-gold/10 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-location-dot text-brand-gold text-sm"></i>
+                            </div>
+                            <div class="w-full">
+                                <span class="block text-[10px] text-brand-gold font-medium mb-0.5">式場・会場</span>
+                                <span class="text-sm font-semibold text-brand-cream block">THE GARDEN ORIENTAL OSAKA</span>
+                                <span class="text-[11px] text-brand-cream/70 mt-0.5 block leading-relaxed">
+                                    〒534-0026 大阪府大阪市都島区網島町10-35
+                                </span>
+                                <a href="https://maps.google.com/?q=THE+GARDEN+ORIENTAL+OSAKA" target="_blank" class="inline-flex items-center gap-1 text-[11px] text-brand-gold hover:text-brand-goldLight mt-2 transition">
+                                    <i class="fa-solid fa-location-arrow"></i> Googleマップで開く
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IMPORTANT NOTICE -->
+                <div class="w-full bg-brand-sage/10 border border-brand-gold/15 rounded-xl p-5 mb-6 text-center fade-in">
+                    <p class="text-brand-gold font-semibold text-xs tracking-wider flex items-center justify-center gap-1.5 mb-2.5">
+                        <i class="fa-solid fa-circle-info"></i> 事前のご出欠確認について
+                    </p>
+                    <div class="text-[11px] md:text-xs text-brand-cream/85 text-left leading-relaxed space-y-2">
+                        <p>
+                            日頃よりお世話になっている皆様へ、挙式日程が決まりましたので、スケジュール確保のお願いを兼ねてご連絡いたしました。
+                        </p>
+                        <p class="text-brand-gold font-medium">
+                            ※今回は正式な招待状ではなく、式場への大まかな人数報告および、遠方からお越しいただく方のサポート（お車代・ご宿泊）を事前に検討するための【仮の確認】となります。
+                        </p>
+                        <p>
+                            現時点での目安（ご予定）で結構ですので、誠に恐れ入りますが以下のフォームよりご回答をいただけますと幸いです。後日改めて、正式なご案内（招待状）をお送りいたします。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SURVEY FORM -->
+                <div id="form-container" class="w-full bg-brand-sage/20 border border-brand-gold/30 rounded-xl p-5 md:p-8 fade-in">
+                    <h3 class="text-center font-semibold text-brand-gold tracking-widest text-sm mb-6 pb-2 border-b border-brand-gold/20">
+                        事前回答アンケート
+                    </h3>
+                    
+                    <form id="rsvp-form" class="space-y-5">
+                        <!-- 氏名 -->
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1.5" for="guest-name">
+                                お名前（フルネーム） <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" id="guest-name" name="name" required placeholder="例：山田 太郎"
+                                   class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                        </div>
+
+                        <!-- よみがな -->
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1.5" for="guest-kana">
+                                お名前（ふりがな） <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" id="guest-kana" name="kana" required placeholder="例：やまだ たろう"
+                                   class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                        </div>
+
+                        <!-- 新郎新婦との関係 -->
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1.5" for="guest-relationship">
+                                新郎新婦とのご関係 <span class="text-red-400">*</span>
+                            </label>
+                            <select id="guest-relationship" name="relationship" required
+                                    class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                                <option value="" disabled selected>選択してください</option>
+                                <option value="新郎友人">新郎 友人</option>
+                                <option value="新婦友人">新婦 友人</option>
+                                <option value="新郎親族">新郎 親族</option>
+                                <option value="新婦親族">新婦 親族</option>
+                                <option value="新郎職場関係">新郎 会社・仕事関係</option>
+                                <option value="新婦職場関係">新婦 会社・仕事関係</option>
+                                <option value="その他">その他</option>
+                            </select>
+                        </div>
+
+                        <!-- 現時点の出欠 -->
+                        <div>
+                            <span class="block text-[11px] text-brand-gold font-bold tracking-wider mb-2">
+                                現時点でのご出席予定 <span class="text-red-400">*</span>
+                            </span>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-3 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="attendance" value="出席予定" required class="accent-brand-gold h-5 w-5">
+                                    <span class="text-xs text-brand-cream font-medium">ご出席（予定）</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="attendance" value="調整中・行きたい" class="accent-brand-gold h-5 w-5">
+                                    <span class="text-xs text-brand-cream font-medium">ご調整中（予定）</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="attendance" value="欠席予定" class="accent-brand-gold h-5 w-5">
+                                    <span class="text-xs text-brand-cream/60">あいにくご欠席（予定）</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 都道府県 -->
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1" for="guest-prefecture">
+                                ご在住の都道府県 <span class="text-red-400">*</span>
+                            </label>
+                            <p class="text-[10px] text-brand-cream/40 mb-2 leading-normal">
+                                ※遠方のゲストの皆様へお車代やご宿泊の手配（おもてなし）を事前に検討するためご回答をいただいております。
+                            </p>
+                            <select id="guest-prefecture" name="prefecture" required
+                                    class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                                <option value="" disabled selected>選択してください</option>
+                                <optgroup label="関西地域">
+                                    <option value="大阪府">大阪府</option>
+                                    <option value="京都府">京都府</option>
+                                    <option value="兵庫県">兵庫県</option>
+                                    <option value="滋賀県">滋賀県</option>
+                                    <option value="奈良県">奈良県</option>
+                                    <option value="和歌山県">和歌山県</option>
+                                </optgroup>
+                                <optgroup label="その他都道府県">
+                                    <option value="北海道">北海道</option>
+                                    <option value="青森県">青森県</option>
+                                    <option value="岩手県">岩手県</option>
+                                    <option value="宮城県">宮城県</option>
+                                    <option value="秋田県">秋田県</option>
+                                    <option value="山形県">山形県</option>
+                                    <option value="福島県">福島県</option>
+                                    <option value="茨城県">茨城県</option>
+                                    <option value="栃木県">栃木県</option>
+                                    <option value="群馬県">群馬県</option>
+                                    <option value="埼玉県">埼玉県</option>
+                                    <option value="千葉県">千葉県</option>
+                                    <option value="東京都">東京都</option>
+                                    <option value="神奈川県">神奈川県</option>
+                                    <option value="新潟県">新潟県</option>
+                                    <option value="富山県">富山県</option>
+                                    <option value="石川県">石川県</option>
+                                    <option value="福井県">福井県</option>
+                                    <option value="山梨県">山梨県</option>
+                                    <option value="長野県">長野県</option>
+                                    <option value="岐阜県">岐阜県</option>
+                                    <option value="静岡県">静岡県</option>
+                                    <option value="愛知県">愛知県</option>
+                                    <option value="三重県">三重県</option>
+                                    <option value="鳥取県">鳥取県</option>
+                                    <option value="島根県">島根県</option>
+                                    <option value="岡山県">岡山県</option>
+                                    <option value="広島県">広島県</option>
+                                    <option value="山口県">山口県</option>
+                                    <option value="徳島県">徳島県</option>
+                                    <option value="香川県">香川県</option>
+                                    <option value="愛媛県">愛媛県</option>
+                                    <option value="高知県">高知県</option>
+                                    <option value="福岡県">福岡県</option>
+                                    <option value="佐賀県">佐賀県</option>
+                                    <option value="長崎県">長崎県</option>
+                                    <option value="熊本県">熊本県</option>
+                                    <option value="大分県">大分県</option>
+                                    <option value="宮崎県">宮崎県</option>
+                                    <option value="鹿児島県">鹿児島県</option>
+                                    <option value="沖縄県">沖縄県</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- アレルギーの有無 -->
+                        <div>
+                            <span class="block text-[11px] text-brand-gold font-bold tracking-wider mb-2">
+                                お身体に合わない食材（アレルギー）の有無 <span class="text-red-400">*</span>
+                            </span>
+                            <div class="grid grid-cols-2 gap-3 mb-2.5">
+                                <label class="flex items-center justify-center gap-2 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="has_allergy" value="なし" required class="accent-brand-gold h-4 w-4" onchange="toggleAllergyDetail(false)">
+                                    <span class="text-xs text-brand-cream">なし</span>
+                                </label>
+                                <label class="flex items-center justify-center gap-2 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="has_allergy" value="あり" class="accent-brand-gold h-4 w-4" onchange="toggleAllergyDetail(true)">
+                                    <span class="text-xs text-brand-cream">あり</span>
+                                </label>
+                            </div>
+                            
+                            <!-- ありの場合の詳細入力 -->
+                            <div id="allergy-detail-container" class="hidden opacity-0 h-0 overflow-hidden transition-all duration-300">
+                                <label class="block text-[10px] text-brand-gold mb-1" for="allergy-detail">
+                                    該当する食材・アレルギー内容を具体的にご記入ください
+                                </label>
+                                <input type="text" id="allergy-detail" name="allergy_detail" placeholder="例：えび、生卵、小麦（調味料程度なら可 等）"
+                                       class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-xs placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold">
+                            </div>
+                        </div>
+
+                        <!-- メッセージ・お祝いの一言 -->
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1" for="guest-message">
+                                メッセージ・新郎新婦へ一言（任意）
+                            </label>
+                            <textarea id="guest-message" name="message" rows="3" placeholder="お祝いのメッセージや、ご質問・ご要望などがございましたらご自由にご記入ください。"
+                                      class="w-full bg-brand-dark border border-brand-gold/20 rounded-lg py-2.5 px-3 text-brand-cream text-sm placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition"></textarea>
+                        </div>
+
+                        <!-- 送信ボタン -->
+                        <div class="pt-2">
+                            <button type="submit" id="submit-btn"
+                                    class="w-full bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-bold text-sm tracking-widest py-4 px-6 rounded-lg transition-all duration-300 shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]">
+                                <span id="btn-text">ご回答を送信する</span>
+                                <i class="fa-solid fa-paper-plane text-xs" id="btn-icon"></i>
+                            </button>
+                            <p class="text-center text-[10px] text-brand-cream/50 mt-3 leading-relaxed">
+                                ※一度回答を送信した後でも、同じお名前・ふりがなで再回答いただければ上書き更新されます。<br>
+                                ※ご予定が確定していない場合でも、現時点の状況でご回答いただけますと幸いです。
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STREAMING_CHUNK: Success Submission View ================= -->
+        <!-- DISPLAY 2: SUCCESS VIEW WRAPPER (AFTER SUBMISSION) -->
+        <div id="success-view-wrapper" class="hidden w-full">
+            <div id="success-view" class="w-full text-center py-12 px-6 bg-brand-sage/40 border border-brand-gold/30 rounded-2xl shadow-2xl fade-in max-w-md mx-auto my-6">
+                <div class="text-5xl text-brand-gold mb-5">
+                    <i class="fa-regular fa-circle-check"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-gold tracking-widest mb-4">回答の送信が完了しました</h3>
+                
+                <!-- 上書きなのか新規登録なのかを動的に表示する箇所 -->
+                <div id="submission-notif" class="bg-brand-dark/80 border border-brand-gold/20 px-4 py-3 rounded-lg text-xs text-brand-cream/90 inline-block mb-6 leading-relaxed w-full">
+                    <!-- 動的にメッセージが挿入されます -->
+                </div>
+
+                <p class="text-xs md:text-sm text-brand-cream/80 leading-relaxed mb-6">
+                    お忙しいなか回答にご協力いただき、誠にありがとうございました。<br>
+                    お送りいただいた内容は大切に確認させていただきます。
+                </p>
+                
+                <div class="w-full h-[1px] bg-brand-gold/15 my-6"></div>
+                
+                <p class="text-[11px] text-brand-cream/60 leading-relaxed mb-8">
+                    後日、時期が近づきましたら正式な招待状をお送りいたします。<br>
+                    皆様にお会いできる日を、心より楽しみにしております。
+                </p>
+                
+                <div class="flex flex-col gap-3 items-center">
+                    <button onclick="switchPublicTab('board')" class="w-full bg-brand-sage border border-brand-gold/40 text-brand-gold font-bold text-xs py-3 px-6 rounded-lg hover:bg-brand-sage/80 transition shadow">
+                        <i class="fa-solid fa-comments mr-1"></i> みんなの回答・メッセージを見る
+                    </button>
+                    <button onclick="resetForm()" class="text-xs text-brand-gold/70 hover:text-brand-gold underline decoration-dashed mt-2 transition-all">
+                        回答を修正・別の回答を登録する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STREAMING_CHUNK: Public Messages Board View ================= -->
+        <!-- DISPLAY 3: PUBLIC MESSAGES TIMELINE BOARD (110 Guests sharing view) -->
+        <div id="board-view-wrapper" class="hidden w-full">
+            <div class="w-full flex flex-col gap-4">
+                <!-- Short Public Stats summary -->
+                <div class="bg-brand-sage/30 border border-brand-gold/20 rounded-xl p-4 text-center">
+                    <span class="text-[10px] text-brand-gold tracking-[0.2em] uppercase block mb-1">Current Attendance Status</span>
+                    <div class="flex items-center justify-center gap-4 text-xs font-semibold mt-1">
+                        <div>
+                            <span class="text-emerald-400 font-bold" id="board-stat-attending">0</span> 名出席
+                        </div>
+                        <div class="h-3 w-[1px] bg-brand-gold/20"></div>
+                        <div>
+                            <span class="text-amber-300 font-bold" id="board-stat-pending">0</span> 名調整中
+                        </div>
+                        <div class="h-3 w-[1px] bg-brand-gold/20"></div>
+                        <div>
+                            <span class="text-brand-cream/50" id="board-stat-absent">0</span> 名欠席
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Notification Header for Guests -->
+                <div class="flex items-center justify-between px-2 text-[10px] text-brand-cream/60">
+                    <span class="tracking-wider flex items-center gap-1.5 font-semibold">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-gold animate-ping"></span>
+                        ゲストからのメッセージボード
+                    </span>
+                    <span id="board-count-text">0名が登録中</span>
+                </div>
+
+                <!-- Timelines / Sticky grid wrapper -->
+                <div id="public-board-container" class="space-y-4 max-h-[70vh] overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Dynamic Messages cards will be inserted here -->
+                    <div class="p-8 text-center text-brand-cream/40 text-xs bg-brand-sage/10 rounded-xl border border-brand-gold/10">
+                        <i class="fa-solid fa-spinner animate-spin text-brand-gold text-base mb-2 block"></i>
+                        メッセージを読み込んでいます...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= STREAMING_CHUNK: Footer & Hidden Admin Panel Button ================= -->
+    <!-- FOOTER & HIDDEN ADMIN TRIGGER -->
+    <footer class="w-full max-w-lg px-6 py-8 text-center text-[10px] text-brand-cream/40 flex flex-col items-center gap-4 border-t border-brand-gold/10">
+        <p class="tracking-widest">&copy; 2027 KOYA & RIRIKA. ALL RIGHTS RESERVED.</p>
+        
+        <!-- 管理者ログイン用・隠しボタン -->
+        <button onclick="openPasswordModal()" class="w-8 h-8 rounded-full border border-brand-gold/25 text-brand-gold/40 hover:text-brand-gold hover:border-brand-gold/60 transition duration-300 flex items-center justify-center focus:outline-none" title="管理者ページ">
+            <i class="fa-solid fa-leaf"></i>
+        </button>
+    </footer>
+
+    <!-- ================= STREAMING_CHUNK: Password Modal for Admins ================= -->
+    <!-- PASSWORD MODAL FOR ADMIN -->
+    <div id="password-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-brand-dark/95 backdrop-blur-sm p-4 animate-fade">
+        <div class="w-full max-w-sm bg-brand-sage border border-brand-gold/40 rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="closePasswordModal()" class="absolute top-4 right-4 text-brand-cream/50 hover:text-brand-gold transition text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full border border-brand-gold flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-key text-brand-gold text-lg"></i>
+                </div>
+                <h3 class="text-base font-bold text-brand-gold tracking-widest">管理者認証</h3>
+                <p class="text-[10px] text-brand-cream/60 mt-1">主催者様（新郎新婦）用の管理用合言葉を入力してください</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <input type="password" id="admin-passcode" placeholder="合言葉（数字4桁）"
+                           class="w-full bg-brand-dark border border-brand-gold/30 rounded-lg py-3 px-4 text-center tracking-[0.5em] text-brand-cream font-bold placeholder:tracking-normal focus:outline-none focus:ring-1 focus:ring-brand-gold text-lg">
+                </div>
+                
+                <button onclick="verifyAdminPasscode()" class="w-full bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-bold text-sm tracking-widest py-3 rounded-lg transition active:scale-[0.98]">
+                    ログインする
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Primary Admin Dashboard Panel ================= -->
+    <!-- COUPLE'S ADMIN DASHBOARD OVERLAY -->
+    <div id="admin-dashboard" class="hidden fixed inset-0 z-[90] bg-brand-dark overflow-y-auto custom-scrollbar flex flex-col">
+        <header class="sticky top-0 bg-brand-dark/95 backdrop-blur border-b border-brand-gold/20 py-4 px-4 md:px-6 flex items-center justify-between z-10 shadow-lg">
+            <div class="flex items-center gap-2">
+                <span class="text-brand-gold font-cinzel tracking-wider text-xs md:text-sm font-semibold">COUPLE'S ADMIN PANEL</span>
+                <span id="live-indicator" class="text-[8px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
+                    <span class="h-1 w-1 rounded-full bg-emerald-400 animate-pulse"></span> LIVE
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button id="btn-export-copy" class="text-[11px] bg-brand-sage hover:bg-brand-sage/80 border border-brand-gold/30 text-brand-gold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+                    <i class="fa-solid fa-copy"></i> コピー
+                </button>
+                <button onclick="closeAdminDashboard()" class="text-[11px] bg-red-950/40 hover:bg-red-900/40 border border-red-500/30 text-red-300 px-2.5 py-1.5 rounded-lg transition">
+                    閉じる
+                </button>
+            </div>
+        </header>
+
+        <main class="w-full max-w-6xl mx-auto px-4 py-6 flex-grow">
+            <!-- Attendance KPI Stats Card -->
+            <div class="grid grid-cols-3 gap-2 md:gap-4 mb-6">
+                <div class="bg-brand-sage/40 border border-brand-gold/20 rounded-xl p-3 md:p-4 text-center">
+                    <p class="text-[9px] md:text-[10px] text-brand-gold tracking-wider mb-1">出席（予定）</p>
+                    <span id="stat-attending-count" class="text-xl md:text-3xl font-bold font-cinzel text-brand-cream">0</span>
+                    <span class="text-[10px] text-brand-cream/60">名</span>
+                </div>
+                <div class="bg-brand-sage/40 border border-brand-gold/20 rounded-xl p-3 md:p-4 text-center">
+                    <p class="text-[9px] md:text-[10px] text-amber-300/80 tracking-wider mb-1">ご調整中</p>
+                    <span id="stat-pending-count" class="text-xl md:text-3xl font-bold font-cinzel text-brand-cream">0</span>
+                    <span class="text-[10px] text-brand-cream/60">名</span>
+                </div>
+                <div class="bg-brand-sage/40 border border-brand-gold/20 rounded-xl p-3 md:p-4 text-center">
+                    <p class="text-[9px] md:text-[10px] text-brand-cream/40 tracking-wider mb-1">ご欠席</p>
+                    <span id="stat-absent-count" class="text-xl md:text-3xl font-bold font-cinzel text-brand-cream">0</span>
+                    <span class="text-[10px] text-brand-cream/60">名</span>
+                </div>
+            </div>
+
+            <!-- Relationship & Details Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <!-- Mini Stats panel -->
+                <div class="bg-brand-sage/20 border border-brand-gold/15 rounded-xl p-4 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xs text-brand-gold font-bold mb-3 border-b border-brand-gold/15 pb-1">回答合計</h4>
+                        <div class="text-3xl font-bold font-cinzel text-brand-cream mb-1" id="stat-total-rsvp">0</div>
+                        <p class="text-[10px] text-brand-cream/40 leading-relaxed">リアルタイムで集計中</p>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-brand-gold/15 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-brand-cream/60">アレルギーあり:</span>
+                            <span id="stat-allergy-count" class="font-bold text-brand-gold">0名</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-brand-cream/60">遠方(関西以外):</span>
+                            <span id="stat-out-of-prefecture" class="font-bold text-brand-gold">0名</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Filters and Search Area -->
+                <div class="md:col-span-3 bg-brand-sage/20 border border-brand-gold/15 rounded-xl p-4 flex flex-col justify-between gap-3">
+                    <h4 class="text-xs text-brand-gold font-bold border-b border-brand-gold/15 pb-1">フィルター＆検索</h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-brand-cream/50 mb-1">出席区分</label>
+                            <select id="filter-attendance" class="w-full bg-brand-dark border border-brand-gold/20 rounded px-2.5 py-1.5 text-xs text-brand-cream focus:outline-none">
+                                <option value="ALL">すべて</option>
+                                <option value="出席予定">ご出席</option>
+                                <option value="調整中・行きたい">ご調整中</option>
+                                <option value="欠席予定">ご欠席</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-brand-cream/50 mb-1">ご関係</label>
+                            <select id="filter-relationship" class="w-full bg-brand-dark border border-brand-gold/20 rounded px-2.5 py-1.5 text-xs text-brand-cream focus:outline-none">
+                                <option value="ALL">すべて</option>
+                                <option value="新郎友人">新郎 友人</option>
+                                <option value="新婦友人">新婦 友人</option>
+                                <option value="新郎親族">新郎 親族</option>
+                                <option value="新婦親族">新婦 親族</option>
+                                <option value="新郎職場関係">新郎 会社・仕事関係</option>
+                                <option value="新婦職場関係">新婦 会社・仕事関係</option>
+                                <option value="その他">その他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-brand-cream/50 mb-1">お名前・都道府県検索</label>
+                            <input type="text" id="filter-search" placeholder="ひらがな・漢字・メッセージ..."
+                                   class="w-full bg-brand-dark border border-brand-gold/20 rounded px-2.5 py-1.5 text-xs text-brand-cream placeholder-brand-cream/30 focus:outline-none focus:border-brand-gold">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESPONSIVE RSVP LIST -->
+            <div class="bg-brand-sage/10 border border-brand-gold/20 rounded-xl overflow-hidden shadow-xl mb-6">
+                <div class="px-4 py-4 border-b border-brand-gold/15 flex items-center justify-between">
+                    <span class="text-xs font-bold text-brand-gold tracking-widest uppercase">回答ゲスト一覧（管理者のみ閲覧可能）</span>
+                    <span id="filtered-count" class="text-[10px] bg-brand-gold/10 text-brand-gold px-2.5 py-0.5 rounded-full">0件</span>
+                </div>
+                
+                <!-- 1. PC & Tablet Table layout: Hidden on mobile (sm:block) -->
+                <div class="hidden md:block overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-brand-dark/80 text-brand-gold border-b border-brand-gold/15 whitespace-nowrap">
+                                <th class="p-3 pl-5 font-semibold">お名前</th>
+                                <th class="p-3 font-semibold">ご関係</th>
+                                <th class="p-3 font-semibold text-center">出欠予定</th>
+                                <th class="p-3 font-semibold">都道府県</th>
+                                <th class="p-3 font-semibold">アレルギー等</th>
+                                <th class="p-3 font-semibold max-w-xs truncate">メッセージ</th>
+                                <th class="p-3 font-semibold text-center">操作</th>
+                                <th class="p-3 font-semibold text-right pr-5">回答日時</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rsvp-table-body" class="divide-y divide-brand-gold/10 whitespace-nowrap">
+                            <tr>
+                                <td colspan="8" class="p-8 text-center text-brand-cream/40">
+                                    <i class="fa-solid fa-spinner animate-spin text-brand-gold text-lg mb-2 block"></i>
+                                    データを読み込んでいます...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2. Smartphone-optimized layout -->
+                <div id="rsvp-cards-container" class="block md:hidden divide-y divide-brand-gold/15 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                    <p class="p-6 text-center text-brand-cream/40 text-xs">
+                        <i class="fa-solid fa-spinner animate-spin text-brand-gold text-base mb-2 block"></i>
+                        データを読み込んでいます...
+                    </p>
+                </div>
+            </div>
+
+            <!-- SPREADSHEET COPY AREA FOR DESKTOP & MOBILE -->
+            <div class="bg-brand-sage/15 border border-brand-gold/15 rounded-xl p-5">
+                <h4 class="text-xs text-brand-gold font-bold mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-excel"></i> スプレッドシート用テキスト（TAB区切り）
+                </h4>
+                <p class="text-[10px] text-brand-cream/50 mb-3 leading-relaxed">
+                    表形式（Excel/Googleスプレッドシート等）に直接貼り付けできる形式のテキストです。下のテキストを全てコピーして、スプレッドシートへペーストしてください。
+                </p>
+                <textarea id="tsv-output" readonly onclick="this.select()"
+                          class="w-full bg-brand-dark border border-brand-gold/15 rounded-lg p-3 text-[10px] font-mono text-brand-cream/80 h-32 focus:outline-none custom-scrollbar"></textarea>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Edit RSVP Modal (Admin Use Only) ================= -->
+    <!-- EDIT RSVP MODAL FOR ADMIN -->
+    <div id="admin-edit-modal" class="hidden fixed inset-0 z-[120] flex items-center justify-center bg-brand-dark/95 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-brand-sage border border-brand-gold/40 rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeEditModal()" class="absolute top-4 right-4 text-brand-cream/50 hover:text-brand-gold transition text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-10 h-10 rounded-full border border-brand-gold flex items-center justify-center mx-auto mb-2">
+                    <i class="fa-solid fa-user-pen text-brand-gold text-sm"></i>
+                </div>
+                <h3 class="text-base font-bold text-brand-gold tracking-widest">回答情報の修正</h3>
+                <p class="text-[10px] text-brand-cream/60 mt-1">主催者様の手動によりゲストの回答を補正・上書きできます</p>
+            </div>
+
+            <form id="admin-edit-form" class="space-y-4">
+                <input type="hidden" id="edit-doc-id">
+                
+                <div>
+                    <label class="block text-[10px] text-brand-gold font-bold mb-1">お名前（漢字）</label>
+                    <input type="text" id="edit-name" required class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-brand-gold font-bold mb-1">ふりがな</label>
+                    <input type="text" id="edit-kana" required class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[10px] text-brand-gold font-bold mb-1">関係</label>
+                        <select id="edit-relationship" required class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-2.5 text-xs text-brand-cream focus:outline-none">
+                            <option value="新郎友人">新郎 友人</option>
+                            <option value="新婦友人">新婦 友人</option>
+                            <option value="新郎親族">新郎 親族</option>
+                            <option value="新婦親族">新婦 親族</option>
+                            <option value="新郎職場関係">新郎 会社・仕事関係</option>
+                            <option value="新婦職場関係">新婦 会社・仕事関係</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-brand-gold font-bold mb-1">都道府県</label>
+                        <input type="text" id="edit-prefecture" required class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none" placeholder="大阪府 など">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-brand-gold font-bold mb-1">出席ステータス</label>
+                    <select id="edit-attendance" required class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none">
+                        <option value="出席予定">ご出席（予定）</option>
+                        <option value="調整中・行きたい">ご調整中（予定）</option>
+                        <option value="欠席予定">あいにくご欠席（予定）</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-brand-gold font-bold mb-1">アレルギー有無</label>
+                    <select id="edit-has-allergy" required onchange="toggleEditAllergyDetail(this.value === 'あり')" class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none">
+                        <option value="なし">なし</option>
+                        <option value="あり">あり</option>
+                    </select>
+                </div>
+
+                <div id="edit-allergy-detail-block" class="hidden">
+                    <label class="block text-[10px] text-brand-gold mb-1">アレルギー食材詳細</label>
+                    <input type="text" id="edit-allergy-detail" class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-brand-gold font-bold mb-1">メッセージ</label>
+                    <textarea id="edit-message" rows="3" class="w-full bg-brand-dark border border-brand-gold/20 rounded py-2 px-3 text-xs text-brand-cream focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-bold text-xs py-3 rounded-lg transition mt-2">
+                    変更内容を保存する
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Delete RSVP Confirmation Modal ================= -->
+    <!-- CUSTOM DELETE CONFIRM MODAL -->
+    <div id="admin-delete-modal" class="hidden fixed inset-0 z-[130] flex items-center justify-center bg-brand-dark/95 backdrop-blur-sm p-4 animate-fade">
+        <div class="w-full max-w-sm bg-brand-sage border border-red-500/30 rounded-2xl p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-full bg-red-950/40 border border-red-500/50 flex items-center justify-center mx-auto mb-4 text-red-400 text-lg">
+                <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+            </div>
+            <h3 class="text-base font-bold text-red-300 tracking-wider mb-2">回答の削除確認</h3>
+            <p class="text-xs text-brand-cream/80 leading-relaxed mb-4">
+                【<span id="delete-guest-name" class="font-bold text-brand-gold">山田太郎</span>】様の回答データを本当に削除しますか？<br>この操作は取り消しできません。
+            </p>
+            <input type="hidden" id="delete-target-id">
+            
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeDeleteModal()" class="w-1/2 bg-brand-dark/60 border border-brand-gold/20 text-brand-cream text-xs py-2.5 rounded transition">
+                    キャンセル
+                </button>
+                <button id="btn-delete-confirm" class="w-1/2 bg-red-950 hover:bg-red-900 border border-red-500/30 text-red-300 text-xs py-2.5 rounded transition font-bold">
+                    はい、削除します
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Core Modules & Firebase Services Integration ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global environment and dynamic properties configuration
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'wedding-rsvp-2027';
+        
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                if (typeof __firebase_config === 'string') {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                } else if (typeof __firebase_config === 'object') {
+                    firebaseConfig = __firebase_config;
+                }
+            }
+        } catch (e) {
+            console.error("Firebase config parsing exception, defaulting to Local Storage.", e);
+        }
+
+        // Module scope state variables
+        let allGuests = [];
+        let useFallbackMemory = false;
+        let authUser = null;
+
+        // Initialize elements
+        let app, db, auth;
+        if (firebaseConfig && firebaseConfig.apiKey) {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+            } catch (err) {
+                console.error("Firebase initialization failed, using Sandbox fallback.", err);
+                useFallbackMemory = true;
+            }
+        } else {
+            useFallbackMemory = true;
+        }
+
+        // Rule 3: Authentication helper safely decoupled from standard flow
+        async function authenticate() {
+            if (useFallbackMemory) return;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    authUser = cred.user;
+                } else {
+                    try {
+                        const cred = await signInAnonymously(auth);
+                        authUser = cred.user;
+                    } catch (authErr) {
+                        console.warn("Anonymous registration restricted. Retrying database paths directly.", authErr);
+                    }
+                }
+            } catch (err) {
+                console.error("General Security module failure. Resorting to local syncing.", err);
+            }
+        }
+
+        // Init database connections on UI load
+        window.addEventListener('load', async () => {
+            await authenticate();
+            setupRealtimeSync();
+        });
+
+        // ================= STREAMING_CHUNK: Firestore Listener & Realtime Sync ================= -->
+        // Setup Firestore listener (Rule 2: Complex queries avoided)
+        function setupRealtimeSync() {
+            if (useFallbackMemory) {
+                allGuests = loadSandboxData();
+                applyFiltersAndRender();
+                return;
+            }
+
+            // Public structure strictly path aligned with Rule 1
+            const guestRef = collection(db, 'artifacts', appId, 'public', 'data', 'rsvps');
+            
+            onSnapshot(guestRef, (snapshot) => {
+                allGuests = [];
+                snapshot.forEach((doc) => {
+                    allGuests.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+                applyFiltersAndRender();
+            }, (error) => {
+                console.error("Firestore loading snapshot failure:", error);
+                if (!useFallbackMemory) {
+                    showToast("リアルタイム同期に失敗したため、端末保存モードに移行しました", "fa-solid fa-triangle-exclamation");
+                    useFallbackMemory = true;
+                    allGuests = loadSandboxData();
+                    applyFiltersAndRender();
+                }
+            });
+        }
+
+        // ================= STREAMING_CHUNK: Form Submission Controller ================= -->
+        // RSVP Submission handler
+        const rsvpForm = document.getElementById('rsvp-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        rsvpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setBtnLoading(true);
+
+            const formData = new FormData(rsvpForm);
+            const name = formData.get('name').trim();
+            const kana = formData.get('kana').trim();
+            const relationship = formData.get('relationship');
+            const attendance = formData.get('attendance');
+            const prefecture = formData.get('prefecture');
+            const has_allergy = formData.get('has_allergy');
+            const allergy_detail = has_allergy === 'あり' ? (formData.get('allergy_detail') || '').trim() : '';
+            const message = (formData.get('message') || '').trim();
+            
+            // Normalized key logic using plain Japanese names (no encode) to safely overwrite duplicates 100% of the time
+            const docId = name.replace(/\s+/g, '') + "_" + kana.replace(/\s+/g, '');
+            
+            const rsvpPayload = {
+                name,
+                kana,
+                relationship,
+                attendance,
+                prefecture,
+                has_allergy,
+                allergy_detail,
+                message,
+                timestamp: new Date().toISOString()
+            };
+
+            let isUpdate = false;
+
+            try {
+                if (useFallbackMemory) {
+                    const existingIdx = allGuests.findIndex(g => g.id === docId);
+                    if (existingIdx !== -1) {
+                        isUpdate = true;
+                        allGuests[existingIdx] = { id: docId, ...rsvpPayload };
+                    } else {
+                        allGuests.push({ id: docId, ...rsvpPayload });
+                    }
+                    saveSandboxData(allGuests);
+                    applyFiltersAndRender();
+                } else {
+                    const guestDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rsvps', docId);
+                    
+                    try {
+                        const snap = await getDoc(guestDocRef);
+                        isUpdate = snap.exists();
+                        await setDoc(guestDocRef, rsvpPayload);
+                    } catch (fsWriteErr) {
+                        console.error("Firestore writing exception, saving locally...", fsWriteErr);
+                        useFallbackMemory = true;
+                        const existingIdx = allGuests.findIndex(g => g.id === docId);
+                        if (existingIdx !== -1) {
+                            isUpdate = true;
+                            allGuests[existingIdx] = { id: docId, ...rsvpPayload };
+                        } else {
+                            allGuests.push({ id: docId, ...rsvpPayload });
+                        }
+                        saveSandboxData(allGuests);
+                        applyFiltersAndRender();
+                    }
+                }
+
+                // Prepare success confirmation view
+                const notifBox = document.getElementById('submission-notif');
+                if (isUpdate) {
+                    notifBox.innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-gold mr-1"></i> 【<b>${escapeHtml(name)} 様</b>】<br>ご登録済みの回答を上書き更新しました`;
+                } else {
+                    notifBox.innerHTML = `<i class="fa-solid fa-plus text-emerald-400 mr-1"></i> 【<b>${escapeHtml(name)} 様</b>】<br>新しく出欠アンケートを登録しました`;
+                }
+
+                // Smooth display toggles
+                const formWrapper = document.getElementById('form-view-wrapper');
+                const successWrapper = document.getElementById('success-view-wrapper');
+
+                formWrapper.classList.add('hidden');
+                formWrapper.style.display = 'none';
+
+                successWrapper.classList.remove('hidden');
+                successWrapper.style.display = 'block';
+                
+                showToast("ご回答をお送りいただきありがとうございました", "fa-regular fa-circle-check");
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (err) {
+                console.error("Submission failed: ", err);
+                showToast("送信エラー。お手数ですが再度送信してください。", "fa-solid fa-triangle-exclamation");
+            } finally {
+                setBtnLoading(false);
+            }
+        });
+
+        // Toggle state loading
+        function setBtnLoading(isLoading) {
+            if (isLoading) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-75');
+                document.getElementById('btn-text').innerText = '送信中...';
+                document.getElementById('btn-icon').className = 'fa-solid fa-spinner animate-spin text-xs';
+            } else {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75');
+                document.getElementById('btn-text').innerText = 'ご回答を送信する';
+                document.getElementById('btn-icon').className = 'fa-solid fa-paper-plane text-xs';
+            }
+        }
+
+        // ================= STREAMING_CHUNK: Admin Handlers (Edit/Delete) ================= -->
+        // Admin controls: Edit guest form handler
+        const adminEditForm = document.getElementById('admin-edit-form');
+        adminEditForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const docId = document.getElementById('edit-doc-id').value;
+            const name = document.getElementById('edit-name').value.trim();
+            const kana = document.getElementById('edit-kana').value.trim();
+            const relationship = document.getElementById('edit-relationship').value;
+            const attendance = document.getElementById('edit-attendance').value;
+            const prefecture = document.getElementById('edit-prefecture').value.trim();
+            const has_allergy = document.getElementById('edit-has-allergy').value;
+            const allergy_detail = has_allergy === 'あり' ? document.getElementById('edit-allergy-detail').value.trim() : '';
+            const message = document.getElementById('edit-message').value.trim();
+
+            const rsvpPayload = {
+                name,
+                kana,
+                relationship,
+                attendance,
+                prefecture,
+                has_allergy,
+                allergy_detail,
+                message,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                if (useFallbackMemory) {
+                    const idx = allGuests.findIndex(g => g.id === docId);
+                    if (idx !== -1) {
+                        allGuests[idx] = { id: docId, ...rsvpPayload };
+                        saveSandboxData(allGuests);
+                        applyFiltersAndRender();
+                    }
+                } else {
+                    const guestDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rsvps', docId);
+                    await setDoc(guestDocRef, rsvpPayload);
+                }
+                
+                closeEditModal();
+                showToast("回答者情報を修正完了しました", "fa-regular fa-circle-check");
+            } catch (error) {
+                console.error("Admin modification failure: ", error);
+                showToast("管理側情報の修正保存に失敗しました", "fa-solid fa-triangle-exclamation");
+            }
+        });
+
+        // Admin actions: Delete guest completely
+        const deleteConfirmBtn = document.getElementById('btn-delete-confirm');
+        deleteConfirmBtn.addEventListener('click', async () => {
+            const docId = document.getElementById('delete-target-id').value;
+            if (!docId) return;
+
+            try {
+                if (useFallbackMemory) {
+                    allGuests = allGuests.filter(g => g.id !== docId);
+                    saveSandboxData(allGuests);
+                    applyFiltersAndRender();
+                } else {
+                    const guestDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rsvps', docId);
+                    await deleteDoc(guestDocRef);
+                }
+                closeDeleteModal();
+                showToast("回答を完全に削除しました", "fa-solid fa-trash-can");
+            } catch (err) {
+                console.error("Failure deleting rsvp entry: ", err);
+                showToast("削除操作に失敗しました", "fa-solid fa-triangle-exclamation");
+            }
+        });
+
+        // ================= STREAMING_CHUNK: UI Rendering & Filter Controller ================= -->
+        // Apply Filters and re-render Stats, Message Board, and Admin UI
+        function applyFiltersAndRender() {
+            let total = allGuests.length;
+            let attending = 0;
+            let pending = 0;
+            let absent = 0;
+            let allergyCount = 0;
+            let outOfPrefCount = 0;
+
+            const kansaiPrevs = ["大阪府", "京都府", "兵庫県", "滋賀県", "奈良県", "和歌山県"];
+
+            allGuests.forEach(guest => {
+                const guestAtt = guest.attendance || '';
+                const guestAllergy = guest.has_allergy || 'なし';
+                const guestPref = guest.prefecture || '';
+
+                if (guestAtt === '出席予定') attending++;
+                else if (guestAtt === '調整中・行きたい') pending++;
+                else if (guestAtt === '欠席予定') absent++;
+
+                if (guestAllergy === 'あり') allergyCount++;
+                if (guestPref && !kansaiPrevs.includes(guestPref)) outOfPrefCount++;
+            });
+
+            // Set Admin panel KPI layouts
+            document.getElementById('stat-attending-count').innerText = attending;
+            document.getElementById('stat-pending-count').innerText = pending;
+            document.getElementById('stat-absent-count').innerText = absent;
+            document.getElementById('stat-total-rsvp').innerText = total;
+            document.getElementById('stat-allergy-count').innerText = allergyCount + "名";
+            document.getElementById('stat-out-of-prefecture').innerText = outOfPrefCount + "名";
+
+            // Set Public View badges & stats (For 110 Guests screen)
+            document.getElementById('badge-total-rsvps').innerText = total;
+            document.getElementById('board-stat-attending').innerText = attending;
+            document.getElementById('board-stat-pending').innerText = pending;
+            document.getElementById('board-stat-absent').innerText = absent;
+            document.getElementById('board-count-text').innerText = total + "名がメッセージ登録中";
+
+            // Sort descending timestamps for latest first
+            const sortedGuests = [...allGuests].sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+
+            // Populate PUBLIC MESSAGE BOARD VIEW (Only non-sensitive data, NO allergies displayed!)
+            const publicBoardContainer = document.getElementById('public-board-container');
+            if (sortedGuests.length === 0) {
+                publicBoardContainer.innerHTML = `
+                    <div class="p-8 text-center text-brand-cream/40 text-xs bg-brand-sage/10 rounded-xl border border-brand-gold/10">
+                        まだ回答がありません。最初のメッセージを送りましょう！
+                    </div>
+                `;
+            } else {
+                let boardHtml = "";
+                sortedGuests.forEach(guest => {
+                    let dateLabel = "";
+                    if (guest.timestamp) {
+                        const d = new Date(guest.timestamp);
+                        dateLabel = `${d.getMonth() + 1}/${d.getDate()} ${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+                    }
+
+                    let statusBadgeClass = "bg-brand-gold/10 text-brand-gold";
+                    if (guest.attendance === '出席予定') {
+                        statusBadgeClass = "bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20";
+                    } else if (guest.attendance === '欠席予定') {
+                        statusBadgeClass = "bg-brand-cream/5 text-brand-cream/40";
+                    }
+
+                    const relationshipLabel = guest.relationship || 'ゲスト';
+                    const prefLabel = guest.prefecture || '不明';
+                    
+                    // Only show message block if they typed something
+                    const msgContent = guest.message ? `
+                        <div class="mt-2 text-xs text-brand-cream/90 leading-relaxed bg-brand-dark/40 p-3 rounded-lg border border-brand-gold/10 whitespace-normal">
+                            ${escapeHtml(guest.message)}
+                        </div>
+                    ` : '';
+
+                    boardHtml += `
+                        <div class="p-4 bg-brand-sage/20 border border-brand-gold/15 rounded-xl text-xs fade-in">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-sm font-bold text-brand-cream block">${escapeHtml(guest.name)}</span>
+                                    <span class="text-[9px] text-brand-cream/50 mt-0.5 block">
+                                        ${escapeHtml(relationshipLabel)} ・ ${escapeHtml(prefLabel)}
+                                    </span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] ${statusBadgeClass} shrink-0">${escapeHtml(guest.attendance)}</span>
+                            </div>
+                            ${msgContent}
+                            <div class="text-right text-[8px] text-brand-cream/30 mt-2">${dateLabel}</div>
+                        </div>
+                    `;
+                });
+                publicBoardContainer.innerHTML = boardHtml;
+            }
+
+            // Fetch admin dynamic filters values
+            const attFilter = document.getElementById('filter-attendance').value;
+            const relFilter = document.getElementById('filter-relationship').value;
+            const searchVal = document.getElementById('filter-search').value.toLowerCase().trim();
+
+            let filtered = [...allGuests];
+
+            if (attFilter !== 'ALL') {
+                filtered = filtered.filter(g => (g.attendance || '') === attFilter);
+            }
+            if (relFilter !== 'ALL') {
+                filtered = filtered.filter(g => (g.relationship || '') === relFilter);
+            }
+            if (searchVal !== '') {
+                filtered = filtered.filter(g => 
+                    ((g.name || '').toLowerCase().includes(searchVal)) ||
+                    ((g.kana || '').toLowerCase().includes(searchVal)) ||
+                    ((g.prefecture || '').toLowerCase().includes(searchVal)) ||
+                    ((g.allergy_detail || '').toLowerCase().includes(searchVal)) ||
+                    ((g.message || '').toLowerCase().includes(searchVal))
+                );
+            }
+
+            filtered.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+
+            // Populate dashboard table rows (Desktop Layout) & cards (Mobile Layout)
+            const tableBody = document.getElementById('rsvp-table-body');
+            const cardsContainer = document.getElementById('rsvp-cards-container');
+            document.getElementById('filtered-count').innerText = filtered.length + "件 / " + total + "件中";
+
+            if (filtered.length === 0) {
+                const emptyState = `
+                    <div class="p-8 text-center text-brand-cream/40 text-xs">
+                        該当するデータは登録されていません。
+                    </div>
+                `;
+                tableBody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-brand-cream/40">該当データなし</td></tr>`;
+                cardsContainer.innerHTML = emptyState;
+                document.getElementById('tsv-output').value = '';
+                return;
+            }
+
+            let htmlTableStr = "";
+            let htmlCardsStr = "";
+            let tsvHeader = "お名前\tふりがな\tご関係\t出欠予定\tご在住\tアレルギー有無\tアレルギー詳細\tメッセージ\t回答日時\n";
+            let tsvData = "";
+
+            filtered.forEach(guest => {
+                let formattedDate = "";
+                if (guest.timestamp) {
+                    const dateObj = new Date(guest.timestamp);
+                    formattedDate = `${dateObj.getMonth() + 1}/${dateObj.getDate()} ${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
+                }
+
+                let tagClass = "bg-brand-gold/10 text-brand-gold border border-brand-gold/20";
+                if (guest.attendance === '出席予定') {
+                    tagClass = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold";
+                } else if (guest.attendance === '欠席予定') {
+                    tagClass = "bg-brand-cream/5 text-brand-cream/50 border border-brand-cream/10";
+                }
+
+                const allergyLabel = guest.has_allergy === 'あり' 
+                    ? `<span class="text-rose-400 font-medium">あり (${guest.allergy_detail || '未記載'})</span>` 
+                    : `<span class="text-brand-cream/40">なし</span>`;
+
+                const serialData = encodeURIComponent(JSON.stringify(guest));
+
+                // 1. PC/Tablet Table Row HTML
+                htmlTableStr += `
+                    <tr class="hover:bg-brand-sage/25 transition text-xs">
+                        <td class="p-3 pl-5">
+                            <span class="block font-semibold text-brand-cream text-sm">${escapeHtml(guest.name)}</span>
+                            <span class="block text-[10px] text-brand-cream/40">${escapeHtml(guest.kana || '')}</span>
+                        </td>
+                        <td class="p-3 text-brand-cream/80">${escapeHtml(guest.relationship)}</td>
+                        <td class="p-3 text-center">
+                            <span class="px-2.5 py-1 rounded text-[11px] inline-block ${tagClass}">${escapeHtml(guest.attendance)}</span>
+                        </td>
+                        <td class="p-3 text-brand-cream/80">${escapeHtml(guest.prefecture)}</td>
+                        <td class="p-3 text-brand-cream/80 whitespace-normal max-w-[180px] leading-relaxed">${allergyLabel}</td>
+                        <td class="p-3 text-brand-cream/75 whitespace-normal max-w-xs leading-relaxed" title="${escapeHtml(guest.message || '')}">
+                            ${escapeHtml(guest.message || '—')}
+                        </td>
+                        <td class="p-3 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                                <button onclick="openEditModal('${serialData}')" class="w-7 h-7 rounded bg-brand-sage/60 hover:bg-brand-gold/20 text-brand-gold transition flex items-center justify-center" title="回答を編集">
+                                    <i class="fa-solid fa-pen text-[11px]"></i>
+                                </button>
+                                <button onclick="openDeleteModal('${escapeHtml(guest.id)}', '${escapeHtml(guest.name)}')" class="w-7 h-7 rounded bg-red-950/20 hover:bg-red-900/40 border border-red-500/10 text-red-300 transition flex items-center justify-center" title="削除する">
+                                    <i class="fa-solid fa-trash-can text-[11px]"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td class="p-3 text-right pr-5 text-brand-cream/40 text-[11px]">${formattedDate}</td>
+                    </tr>
+                `;
+
+                // 2. Mobile Card UI Layout
+                htmlCardsStr += `
+                    <div class="p-4 bg-brand-sage/10 text-xs">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div>
+                                <span class="text-sm font-bold text-brand-cream block">${escapeHtml(guest.name)}</span>
+                                <span class="text-[9px] text-brand-cream/50 block">${escapeHtml(guest.kana || '')}</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] ${tagClass} shrink-0">${escapeHtml(guest.attendance)}</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-1 my-2.5 pb-2.5 border-b border-brand-gold/10 text-[11px] text-brand-cream/80">
+                            <div><span class="text-brand-gold/60 mr-1">関係:</span>${escapeHtml(guest.relationship)}</div>
+                            <div><span class="text-brand-gold/60 mr-1">在住:</span>${escapeHtml(guest.prefecture)}</div>
+                            <div class="col-span-2"><span class="text-brand-gold/60 mr-1">アレルギー:</span>${allergyLabel}</div>
+                        </div>
+
+                        <div class="text-[11px] text-brand-cream/90 bg-brand-dark/40 p-2.5 rounded border border-brand-gold/10 whitespace-normal leading-relaxed mb-3">
+                            <span class="block text-[9px] text-brand-gold/50 mb-0.5 font-bold">メッセージ・要望</span>
+                            ${escapeHtml(guest.message || '—')}
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] text-brand-cream/40">${formattedDate}</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openEditModal('${serialData}')" class="px-3 py-1.5 rounded bg-brand-sage/80 border border-brand-gold/30 text-brand-gold font-medium text-[11px] transition flex items-center gap-1 active:scale-95">
+                                    <i class="fa-solid fa-pen text-[10px]"></i> 修正
+                                </button>
+                                <button onclick="openDeleteModal('${escapeHtml(guest.id)}', '${escapeHtml(guest.name)}')" class="px-3 py-1.5 rounded bg-red-950/30 border border-red-500/20 text-red-300 font-medium text-[11px] transition flex items-center gap-1 active:scale-95">
+                                    <i class="fa-solid fa-trash-can text-[10px]"></i> 削除
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                tsvData += `${guest.name}\t${guest.kana || ''}\t${guest.relationship}\t${guest.attendance}\t${guest.prefecture}\t${guest.has_allergy}\t${guest.allergy_detail || ''}\t${(guest.message || '').replace(/\s+/g, ' ')}\t${guest.timestamp || ''}\n`;
+            });
+
+            tableBody.innerHTML = htmlTableStr;
+            cardsContainer.innerHTML = htmlCardsStr;
+            document.getElementById('tsv-output').value = tsvHeader + tsvData;
+        }
+
+        // Setup global triggers for filter listeners
+        window.applyFiltersAndRender = applyFiltersAndRender;
+
+        // Copy Tab-separated outputs directly
+        document.getElementById('btn-export-copy').addEventListener('click', () => {
+            const textarea = document.getElementById('tsv-output');
+            if (!textarea.value) {
+                showToast("コピー可能な回答情報がありません", "fa-solid fa-triangle-exclamation");
+                return;
+            }
+            textarea.select();
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("回答一覧のTSVをクリップボードにコピーしました", "fa-regular fa-circle-check");
+                } else {
+                    showToast("クリップボードへのコピーに失敗しました", "fa-solid fa-triangle-exclamation");
+                }
+            } catch (err) {
+                showToast("コピーエラー。直接テキストを選択してコピーしてください", "fa-solid fa-triangle-exclamation");
+            }
+        });
+
+        // Initialize listener triggers
+        document.getElementById('filter-attendance').addEventListener('change', applyFiltersAndRender);
+        document.getElementById('filter-relationship').addEventListener('change', applyFiltersAndRender);
+        document.getElementById('filter-search').addEventListener('input', applyFiltersAndRender);
+    </script>
+
+    <!-- ================= STREAMING_CHUNK: General App Interactions Script ================= -->
+    <script>
+        // Switch between Answer Form and Public Message Board Tabs
+        function switchPublicTab(tab) {
+            const btnForm = document.getElementById('tab-btn-form');
+            const btnBoard = document.getElementById('tab-btn-board');
+            
+            const formWrapper = document.getElementById('form-view-wrapper');
+            const successWrapper = document.getElementById('success-view-wrapper');
+            const boardWrapper = document.getElementById('board-view-wrapper');
+
+            if (tab === 'form') {
+                // Style Active Form Button
+                btnForm.className = "py-2.5 px-3 text-xs tracking-wider rounded-lg font-bold transition-all duration-300 bg-brand-gold text-brand-dark shadow";
+                btnBoard.className = "py-2.5 px-3 text-xs tracking-wider rounded-lg font-medium text-brand-gold/70 hover:text-brand-gold transition-all duration-300 flex items-center justify-center gap-1.5";
+                
+                // Show Form, Hide Board
+                formWrapper.classList.remove('hidden');
+                formWrapper.style.display = 'block';
+                boardWrapper.classList.add('hidden');
+                boardWrapper.style.display = 'none';
+                
+                // Ensure success block is hidden when returning to fill again
+                successWrapper.classList.add('hidden');
+                successWrapper.style.display = 'none';
+            } else if (tab === 'board') {
+                // Style Active Board Button
+                btnBoard.className = "py-2.5 px-3 text-xs tracking-wider rounded-lg font-bold transition-all duration-300 bg-brand-gold text-brand-dark shadow flex items-center justify-center gap-1.5";
+                btnForm.className = "py-2.5 px-3 text-xs tracking-wider rounded-lg font-medium text-brand-gold/70 hover:text-brand-gold transition-all duration-300";
+                
+                // Hide Form & Success views, Show Board view
+                formWrapper.classList.add('hidden');
+                formWrapper.style.display = 'none';
+                successWrapper.classList.add('hidden');
+                successWrapper.style.display = 'none';
+                
+                boardWrapper.classList.remove('hidden');
+                boardWrapper.style.display = 'block';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Allergy block animation
+        function toggleAllergyDetail(show) {
+            const container = document.getElementById('allergy-detail-container');
+            const input = document.getElementById('allergy-detail');
+            if (show) {
+                container.classList.remove('hidden');
+                setTimeout(() => {
+                    container.style.opacity = '1';
+                    container.style.height = 'auto';
+                    input.required = true;
+                }, 10);
+            } else {
+                container.style.opacity = '0';
+                container.style.height = '0px';
+                input.required = false;
+                setTimeout(() => {
+                    container.classList.add('hidden');
+                    input.value = '';
+                }, 300);
+            }
+        }
+
+        // Quick Admin Modifiers toggles
+        function toggleEditAllergyDetail(show) {
+            const block = document.getElementById('edit-allergy-detail-block');
+            const input = document.getElementById('edit-allergy-detail');
+            if (show) {
+                block.classList.remove('hidden');
+                input.required = true;
+            } else {
+                block.classList.add('hidden');
+                input.value = '';
+                input.required = false;
+            }
+        }
+
+        // Reset RSVP Questionnaire form
+        function resetForm() {
+            const formWrapper = document.getElementById('form-view-wrapper');
+            const successWrapper = document.getElementById('success-view-wrapper');
+
+            successWrapper.classList.add('hidden');
+            successWrapper.style.display = 'none';
+
+            formWrapper.classList.remove('hidden');
+            formWrapper.style.display = 'block';
+
+            document.getElementById('rsvp-form').reset();
+            toggleAllergyDetail(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Global Alert feedback toast
+        function showToast(message, iconClass) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            const icon = document.getElementById('toast-icon');
+
+            text.innerText = message;
+            icon.className = iconClass + " text-brand-gold";
+
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0px)';
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, -20px)';
+            }, 4000);
+        }
+
+        // Escape HTML to prevent cross-site injections
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Simulated Local Storage sandboxing fallback support
+        const SANDBOX_STORAGE_KEY = 'wedding_rsvps_simulated_v2';
+        function loadSandboxData() {
+            const localData = localStorage.getItem(SANDBOX_STORAGE_KEY);
+            if (localData) {
+                try {
+                    return JSON.parse(localData);
+                } catch(e) {
+                    return getDummyInitialData();
+                }
+            } else {
+                const dummy = getDummyInitialData();
+                localStorage.setItem(SANDBOX_STORAGE_KEY, JSON.stringify(dummy));
+                return dummy;
+            }
+        }
+
+        function saveSandboxData(data) {
+            localStorage.setItem(SANDBOX_STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function getDummyInitialData() {
+            return [
+                {
+                    id: "大阪太郎_おおさかたろう",
+                    name: "大阪 太郎",
+                    kana: "おおさか たろう",
+                    relationship: "新郎友人",
+                    attendance: "出席予定",
+                    prefecture: "大阪府",
+                    has_allergy: "あり",
+                    allergy_detail: "エビ・カニ（甲殻類アレルギー）",
+                    message: "洸也くん、梨々香さん、結婚本当におめでとう！当日を最高に楽しみにしてます！",
+                    timestamp: "2026-06-11T12:00:00.000Z"
+                },
+                {
+                    id: "東京花子_とうきょうはなこ",
+                    name: "東京 花子",
+                    kana: "とうきょう はなこ",
+                    relationship: "新婦友人",
+                    attendance: "調整中・行きたい",
+                    prefecture: "東京都",
+                    has_allergy: "なし",
+                    allergy_detail: "",
+                    message: "ご招待ありがとう！仕事のシフトが分かり次第すぐに確定の連絡を入れるね。梨々香のドレス楽しみ！",
+                    timestamp: "2026-06-11T14:30:00.000Z"
+                },
+                {
+                    id: "京都次郎_きょうとじろう",
+                    name: "京都 次郎",
+                    kana: "きょうと じろう",
+                    relationship: "新郎親族",
+                    attendance: "欠席予定",
+                    prefecture: "京都府",
+                    has_allergy: "なし",
+                    allergy_detail: "",
+                    message: "結婚おめでとう。あいにく出張が重なってしまい欠席となりますが、陰ながらお二人の幸せを祈念しております。",
+                    timestamp: "2026-06-11T16:15:00.000Z"
+                }
+            ];
+        }
+
+        // Password protection modals toggles
+        function openPasswordModal() {
+            document.getElementById('password-modal').classList.remove('hidden');
+            document.getElementById('admin-passcode').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+            document.getElementById('admin-passcode').value = '';
+        }
+
+        // Validate Key code (2027)
+        function verifyAdminPasscode() {
+            const input = document.getElementById('admin-passcode').value.trim();
+            if (input === '2027') {
+                closePasswordModal();
+                showToast("認証完了。ダッシュボードを開きます", "fa-solid fa-lock-open");
+                openAdminDashboard();
+            } else {
+                showToast("パスコードが間違っています", "fa-solid fa-triangle-exclamation");
+                document.getElementById('admin-passcode').value = '';
+                document.getElementById('admin-passcode').focus();
+            }
+        }
+
+        // Dashboard Overlay toggles
+        function openAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            if (window.applyFiltersAndRender) {
+                window.applyFiltersAndRender();
+            }
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Admin action modals: Edit Info
+        function openEditModal(serializedGuest) {
+            try {
+                const guest = JSON.parse(decodeURIComponent(serializedGuest));
+                document.getElementById('edit-doc-id').value = guest.id;
+                document.getElementById('edit-name').value = guest.name;
+                document.getElementById('edit-kana').value = guest.kana || '';
+                document.getElementById('edit-relationship').value = guest.relationship;
+                document.getElementById('edit-prefecture').value = guest.prefecture || '';
+                document.getElementById('edit-attendance').value = guest.attendance;
+                document.getElementById('edit-has-allergy').value = guest.has_allergy || 'なし';
+                document.getElementById('edit-allergy-detail').value = guest.allergy_detail || '';
+                document.getElementById('edit-message').value = guest.message || '';
+
+                const showAllergyDetail = (guest.has_allergy === 'あり');
+                toggleEditAllergyDetail(showAllergyDetail);
+
+                document.getElementById('admin-edit-modal').classList.remove('hidden');
+            } catch (err) {
+                console.error("Failure serializing guest card parameters: ", err);
+                showToast("データ復元時にエラーが発生しました", "fa-solid fa-triangle-exclamation");
+            }
+        }
+
+        function closeEditModal() {
+            document.getElementById('admin-edit-modal').classList.add('hidden');
+            document.getElementById('admin-edit-form').reset();
+        }
+
+        // Admin action modals: Delete RSVP
+        function openDeleteModal(docId, guestName) {
+            document.getElementById('delete-target-id').value = docId;
+            document.getElementById('delete-guest-name').innerText = guestName;
+            document.getElementById('admin-delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('admin-delete-modal').classList.add('hidden');
+            document.getElementById('delete-target-id').value = '';
+            document.getElementById('delete-guest-name').innerText = '';
+        }
+    </script>
+</body>
+</html>
